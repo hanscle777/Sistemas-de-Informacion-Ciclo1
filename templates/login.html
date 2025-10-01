@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Iniciar Sesión{% endblock %}
+
+{% block customCSS %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+{% endblock %}
+
+{% block body %}
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-row">
+            <!-- Sección izquierda con imagen y bienvenida -->
+            <div class="login-left">
+                <img src="{{ url_for('static', filename='img/restaurante.png') }}" alt="Restaurante" class="login-img">
+                <h1 class="login-welcome">Bienvenido...</h1>
+            </div>
+            <!-- Sección derecha con el formulario -->
+            <div class="login-right">
+                <div class="login-card">
+                    <div class="login-card-body">
+                        <div class="login-icon-container">
+                            <img src="{{ url_for('static', filename='img/icono.png') }}" alt="Icono" class="login-icon">
+                        </div>
+                        <h2 class="login-title">Restaurante</h2>
+                        <h2 class="login-subtitle">PIKA</h2>
+                        <form method="POST" action="/login" class="login-form">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                            <div class="login-form-group">
+                                <label for="username" class="login-label">Usuario</label>
+                                <input type="text" class="login-input" id="username" name="username" autocomplete="username" required>
+                            </div>
+                            <div class="login-form-group">
+                                <label for="password" class="login-label">Contraseña</label>
+                                <input type="password" class="login-input" id="password" name="password" required>
+                            </div>
+                            <div class="login-btn-group">
+                                <button class="login-btn-primary" type="submit">Ingresar</button>
+                                <a href="{{ url_for('register') }}" class="login-btn-secondary">Registrar Nuevo Usuario</a>
+                            </div>
+                            <div class="login-forgot">
+                                <a href="#">¿Olvidó la contraseña?</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+{% endblock %}

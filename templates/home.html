@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Bienvenido{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+{% block body %}
+<header>
+    <div class="header-container">
+        <h1>
+            Bienvenido, {{ session['username'] }}!
+        </h1>
+        <div class="logout">
+            <form action="{{ url_for('logout') }}" method="post" style="display:inline;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn logout-btn">Cerrar Sesión</button>
+            </form>
+        </div>
+    </div>
+</header>
+{% endblock %}
